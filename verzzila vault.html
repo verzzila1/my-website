@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mod Vault — Custom Mods & Tweaks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="navbar">
+    <div class="logo">MOD<span>VAULT</span></div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search mods, tools, scripts..." />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Custom Mods & Tweaks</h1>
+      <p>Direct downloads for custom Fabric client mods and standalone VR ADB optimization presets.</p>
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">All Releases</button>
+        <button class="tab" data-filter="minecraft">Minecraft Fabric</button>
+        <button class="tab" data-filter="vr">Quest / VR Tweaks</button>
+      </div>
+    </section>
+
+    <section class="mod-grid" id="modGrid">
+      <!-- Mod 1: Hitbox Mod -->
+      <article class="mod-card" data-category="minecraft">
+        <div class="card-header">
+          <span class="badge mc">Fabric Mod</span>
+          <span class="version">v1.0.0 • .JAR</span>
+        </div>
+        <h2>Custom Hitboxes</h2>
+        <p class="desc">Client-side entity hitbox customization mixin for Fabric. Lightweight and built for clean visual hit-detection adjustments.</p>
+        <ul class="meta-list">
+          <li><strong>Package:</strong> <code>com.hitboxes</code></li>
+          <li><strong>Loader:</strong> Fabric Loader</li>
+        </ul>
+        <div class="card-actions">
+          <a href="downloads/hitbox-mod.jar" download="hitbox-mod.jar" class="btn-primary">
+            Download .JAR
+          </a>
+        </div>
+      </article>
+
+      <!-- Mod 2: Account Manager -->
+      <article class="mod-card" data-category="minecraft">
+        <div class="card-header">
+          <span class="badge mc">Fabric Mod</span>
+          <span class="version">v1.0.0 • .JAR</span>
+        </div>
+        <h2>Account Manager</h2>
+        <p class="desc">In-game GUI screen and offline session switcher integrated directly into the Minecraft options menu.</p>
+        <ul class="meta-list">
+          <li><strong>Package:</strong> <code>com.account.manager</code></li>
+          <li><strong>Features:</strong> Offline Session & GUI Screen</li>
+        </ul>
+        <div class="card-actions">
+          <a href="downloads/account-manager.jar" download="account-manager.jar" class="btn-primary">
+            Download .JAR
+          </a>
+        </div>
+      </article>
+
+      <!-- Mod 3: Gorilla Tag ADBs -->
+      <article class="mod-card" data-category="vr">
+        <div class="card-header">
+          <span class="badge vr">Quest ADB</span>
+          <span class="version">TXT • Commands</span>
+        </div>
+        <h2>Gorilla Tag ADB Preset</h2>
+        <p class="desc">Oculus debug shell properties tuning kickoff headroom, vsync emulation, refresh rate, and swap intervals.</p>
+        <pre class="code-preview" id="adbCode">adb shell setprop debug.oculus.extraKickoffHeadroom 1.20
+adb shell setprop debug.oculus.vsyncEmu 1
+adb shell setprop debug.oculus.refreshRate 23
+adb shell setprop debug.oculus.swapInterval 0</pre>
+        <div class="card-actions split">
+          <a href="downloads/adbs-for-gtag.txt" download="adbs for gtag.txt" class="btn-primary">
+            Download .TXT
+          </a>
+          <button class="btn-secondary" id="copyAdbBtn">Copy Commands</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
